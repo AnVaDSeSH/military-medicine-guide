@@ -1,0 +1,17 @@
+/* Спрощене резервне оформлення для застарілих версій Internet Explorer. */
+.layout,
+.study-guide,
+.training-board {
+  display: block;
+}
+
+.site-nav__list,
+.media-gallery {
+  display: block;
+}
+
+.site-nav__item,
+.media-gallery__item {
+  display: inline-block;
+  vertical-align: top;
+}

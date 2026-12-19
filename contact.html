@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="uk">
+ <head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <meta content="Локальна форма попереднього запису на навчальний тренінг з основ військової медицини." name="description">
+  <meta content="запис на тренінг, TCCC, військова медицина, навчання" name="keywords">
+  <meta content="Сегень Вадим Тарасович" name="author">
+  <meta content="index, follow" name="robots">
+  <meta content="#4b5320" name="theme-color">
+  <title>Довідник з військової медицини | Запис на тренінг</title>
+  <link href="css/normalize.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+  <!--[if IE]><link href="css/ie-legacy.css" rel="stylesheet"><![endif]-->
+ </head>
+ <body class="page" id="page-top">
+  <header class="site-header">
+   <h1 class="site-header__title">Довідник з військової медицини</h1>
+   <h2 class="site-header__subtitle">Планування очного тренінгу</h2>
+  </header>
+
+  <nav class="site-nav">
+   <input class="site-nav__toggle" id="menu-toggle" type="checkbox">
+   <label class="site-nav__button" for="menu-toggle">
+    <span class="site-nav__button-line"></span>
+    <span class="site-nav__button-line"></span>
+    <span class="site-nav__button-line"></span>
+    <span class="site-nav__button-text">Меню</span>
+   </label>
+   <ul class="site-nav__list">
+    <li class="site-nav__item">
+     <a class="site-nav__link" href="index.html">Головна</a>
+    </li>
+    <li class="site-nav__item site-nav__item--dropdown">
+     <a class="site-nav__link" href="about.html">Матеріали</a>
+     <ul class="site-nav__submenu">
+      <li class="site-nav__submenu-item">
+       <a class="site-nav__submenu-link" href="about.html#bleeding-control">Контроль кровотечі</a>
+      </li>
+      <li class="site-nav__submenu-item">
+       <a class="site-nav__submenu-link" href="about.html#handoff-block">Передача за MIST</a>
+      </li>
+      <li class="site-nav__submenu-item">
+       <a class="site-nav__submenu-link" href="about.html#media-block">Аудіо та відео</a>
+      </li>
+     </ul>
+    </li>
+    <li class="site-nav__item">
+     <a class="site-nav__link" href="study.html">План навчання</a>
+    </li>
+    <li class="site-nav__item">
+     <a class="site-nav__link" href="training.html">Тренажер</a>
+    </li>
+    <li class="site-nav__item">
+     <a class="site-nav__link" href="readiness.html">Готовність</a>
+    </li>
+    <li class="site-nav__item">
+     <a class="site-nav__link site-nav__link--active" href="contact.html">Запис на тренінг</a>
+    </li>
+   </ul>
+  </nav>
+
+  <main class="layout layout--single">
+   <section class="layout__content layout__content--full">
+    <article class="content">
+     <h3>Попередня заявка</h3>
+     <p class="lead-text">
+      Форма допомагає підготувати дані для запису та запам’ятовує дату наступного
+      заняття. Це автономна версія сайту, тому заявка зберігається лише у вашому
+      браузері й не надсилається організатору автоматично.
+     </p>
+
+     <div class="privacy-note">
+      Після збереження можна завантажити текстову копію заявки та передати її
+      організатору зручним для вас способом.
+     </div>
+
+     <form action="#" class="course-form" id="course-form" method="post">
+      <fieldset class="course-form__group">
+       <legend class="course-form__legend">Контактні дані</legend>
+
+       <label class="course-form__label" for="fullname">ПІБ або позивний:</label>
+       <input
+        class="course-form__control"
+        id="fullname"
+        maxlength="80"
+        minlength="2"
+        name="fullname"
+        placeholder="Введіть ім’я"
+        required
+        type="text"
+       >
+
+       <label class="course-form__label" for="email">Електронна пошта:</label>
+       <input
+        class="course-form__control"
+        id="email"
+        maxlength="100"
+        name="email"
+        placeholder="example@mail.com"
+        required
+        type="email"
+       >
+
+       <label class="course-form__label" for="phone">Телефон у форматі 099-123-45-67:</label>
+       <input
+        class="course-form__control"
+        id="phone"
+        name="phone"
+        pattern="[0-9]{3}-[0-9]{3}-[0-9]{2}-[0-9]{2}"
+        placeholder="099-123-45-67"
+        required
+        type="tel"
+       >
+
+       <label class="course-form__label" for="profile-url">Посилання на навчальний профіль або ресурс:</label>
+       <input
+        class="course-form__control"
+        id="profile-url"
+        maxlength="150"
+        name="profile-url"
+        placeholder="https://example.com"
+        type="url"
+       >
+      </fieldset>
+
+      <fieldset class="course-form__group">
+       <legend class="course-form__legend">Параметри заняття</legend>
+
+       <label class="course-form__label" for="course-date">Бажана дата і час:</label>
+       <input class="course-form__control" id="course-date" name="course-datetime" required type="datetime-local">
+
+       <label class="course-form__label" for="experience">Рівень підготовки:</label>
+       <select class="course-form__control" id="experience" name="experience" required>
+        <option value="none">Без попередньої підготовки</option>
+        <option value="basic">Є базовий інструктаж</option>
+        <option value="advanced">Потрібне повторне навчання</option>
+       </select>
+
+       <label class="course-form__label" for="comments">Питання до інструктора:</label>
+       <textarea
+        class="course-form__control course-form__control--textarea"
+        id="comments"
+        maxlength="500"
+        name="comments"
+        placeholder="Напишіть теми, які потрібно пояснити або повторити"
+        rows="5"
+       ></textarea>
+      </fieldset>
+
+      <button class="course-form__submit" type="submit">Зберегти попередню заявку</button>
+      <p class="course-form__status" id="form-status" aria-live="polite"></p>
+     </form>
+
+     <section class="saved-application">
+      <h3>Збережений план</h3>
+      <p id="application-summary">Збереженої заявки поки немає.</p>
+      <button class="training-button" disabled id="download-application" type="button">
+       Завантажити копію заявки
+      </button>
+      <a class="button button--accent" href="training.html">Перейти до таймера й календаря</a>
+     </section>
+    </article>
+   </section>
+  </main>
+
+  <footer class="site-footer">
+   <p>© 2026 Довідник з військової медицини. Навчальний проєкт.</p>
+   <p class="site-footer__clock">Поточний час: <span id="text-clock">--:--:--</span></p>
+   <p><a class="site-footer__link" href="#page-top">Повернутися на початок сторінки ↑</a></p>
+  </footer>
+  <script src="js/main.js"></script>
+ </body>
+</html>

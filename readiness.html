@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="uk">
+ <head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <meta content="Зведення навчального прогресу, повторень, нотаток і запланованого практичного заняття." name="description">
+  <meta content="військова медицина, план підготовки, MARCH, навчальний прогрес" name="keywords">
+  <meta content="Сегень Вадим Тарасович" name="author">
+  <meta content="index, follow" name="robots">
+  <meta content="#4b5320" name="theme-color">
+  <title>Довідник з військової медицини | Готовність</title>
+  <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/normalize.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+  <!--[if IE]><link href="css/ie-legacy.css" rel="stylesheet"><![endif]-->
+ </head>
+ <body class="page" id="page-top">
+  <header class="site-header">
+   <h1 class="site-header__title">Довідник з військової медицини</h1>
+   <h2 class="site-header__subtitle">Готовність до практичного заняття</h2>
+  </header>
+
+  <nav class="site-nav">
+   <input class="site-nav__toggle" id="menu-toggle" type="checkbox">
+   <label class="site-nav__button" for="menu-toggle">
+    <span class="site-nav__button-line"></span>
+    <span class="site-nav__button-line"></span>
+    <span class="site-nav__button-line"></span>
+    <span class="site-nav__button-text">Меню</span>
+   </label>
+   <ul class="site-nav__list">
+    <li class="site-nav__item">
+     <a class="site-nav__link" href="index.html">Головна</a>
+    </li>
+    <li class="site-nav__item site-nav__item--dropdown">
+     <a class="site-nav__link" href="about.html">Матеріали</a>
+     <ul class="site-nav__submenu">
+      <li class="site-nav__submenu-item">
+       <a class="site-nav__submenu-link" href="about.html#bleeding-control">Контроль кровотечі</a>
+      </li>
+      <li class="site-nav__submenu-item">
+       <a class="site-nav__submenu-link" href="about.html#handoff-block">Передача за MIST</a>
+      </li>
+      <li class="site-nav__submenu-item">
+       <a class="site-nav__submenu-link" href="about.html#media-block">Аудіо та відео</a>
+      </li>
+     </ul>
+    </li>
+    <li class="site-nav__item">
+     <a class="site-nav__link" href="study.html">План навчання</a>
+    </li>
+    <li class="site-nav__item">
+     <a class="site-nav__link" href="training.html">Тренажер</a>
+    </li>
+    <li class="site-nav__item">
+     <a class="site-nav__link site-nav__link--active" href="readiness.html">Готовність</a>
+    </li>
+    <li class="site-nav__item">
+     <a class="site-nav__link" href="contact.html">Запис на тренінг</a>
+    </li>
+   </ul>
+  </nav>
+
+  <main class="readiness-page">
+   <div class="container readiness-board d-flex flex-column py-4">
+    <div class="row readiness-row readiness-row--overview order-1">
+     <div class="col-12 col-md-4 col-lg-6 offset-md-2 offset-lg-0 mb-3 mb-md-0">
+      <section class="readiness-card readiness-card--progress h-100 p-3">
+       <p class="readiness-card__eyebrow">Особистий результат</p>
+       <h3 class="readiness-card__title">Навчальний прогрес</h3>
+       <div class="readiness-progress">
+        <strong class="readiness-progress__value" id="readiness-progress-value">0%</strong>
+        <div
+         class="progress readiness-progress__track"
+         role="progressbar"
+         aria-valuemin="0"
+         aria-valuemax="100"
+         aria-valuenow="0"
+        >
+         <div class="progress-bar readiness-progress__bar" id="readiness-progress-bar"></div>
+        </div>
+       </div>
+       <p class="mb-0" id="readiness-progress-text">Ще немає завершених етапів.</p>
+      </section>
+     </div>
+
+     <div class="col-12 col-md-4 col-lg-6">
+      <section class="readiness-card readiness-card--date h-100 p-3">
+       <p class="readiness-card__eyebrow">Найближча подія</p>
+       <h3 class="readiness-card__title">Практичне заняття</h3>
+       <p class="readiness-date" id="readiness-date">Ще не заплановано</p>
+       <p class="mb-0" id="readiness-date-note">
+        Оберіть зручну дату, щоб вона відображалася в календарі.
+       </p>
+       <a class="readiness-card__link" href="training.html#countdown">Змінити дату</a>
+      </section>
+     </div>
+    </div>
+
+    <div class="row readiness-row readiness-row--preparation order-4 order-sm-2 mt-3">
+     <div class="col-12">
+      <section class="readiness-card readiness-card--next p-3 p-md-4">
+       <div class="readiness-next">
+        <div>
+         <p class="readiness-card__eyebrow">Рекомендація</p>
+         <h3 class="readiness-card__title">Наступний крок</h3>
+         <p class="mb-0" id="readiness-next-text">
+          Почніть із короткого плану навчання.
+         </p>
+        </div>
+        <a class="readiness-action" href="study.html" id="readiness-next-link">
+         Перейти до плану
+        </a>
+       </div>
+      </section>
+     </div>
+    </div>
+
+    <div class="row readiness-row readiness-row--route order-3 mt-3">
+     <div class="col-12 col-sm-8 mb-3 mb-sm-0">
+      <section class="readiness-card readiness-card--route h-100 p-3">
+       <p class="readiness-card__eyebrow">Послідовність підготовки</p>
+       <h3 class="readiness-card__title">Навчальний маршрут</h3>
+       <ul class="readiness-route">
+        <li class="readiness-route__item" data-readiness-step="march">
+         <span class="readiness-route__number">1</span>
+         <a href="index.html#march-steps">Повторити алгоритм MARCH</a>
+         <span class="readiness-route__state">Не опрацьовано</span>
+        </li>
+        <li class="readiness-route__item" data-readiness-step="bleeding">
+         <span class="readiness-route__number">2</span>
+         <a href="about.html#bleeding-control">Переглянути матеріал про кровотечу</a>
+         <span class="readiness-route__state">Не опрацьовано</span>
+        </li>
+        <li class="readiness-route__item" data-readiness-step="mist">
+         <span class="readiness-route__number">3</span>
+         <a href="training.html#mist-section">Скласти навчальну чернетку MIST</a>
+         <span class="readiness-route__state">Не опрацьовано</span>
+        </li>
+        <li class="readiness-route__item" data-readiness-step="practice">
+         <span class="readiness-route__number">4</span>
+         <a href="training.html#flashcard-section">Пройти картки самоперевірки</a>
+         <span class="readiness-route__state">Не опрацьовано</span>
+        </li>
+       </ul>
+      </section>
+     </div>
+
+     <div class="col-12 col-sm-4 col-md-2">
+      <section class="readiness-card readiness-card--repeat h-100 p-3">
+       <p class="readiness-card__eyebrow">Календар</p>
+       <h3 class="readiness-card__title">Повторення</h3>
+       <p class="readiness-count" id="readiness-repeat-count">0</p>
+       <p>позначених дат</p>
+       <a class="readiness-card__link" href="training.html#calendar-box">Відкрити</a>
+      </section>
+     </div>
+
+     <div class="col-md-2 d-none d-md-block">
+      <section class="readiness-card readiness-card--notes h-100 p-3">
+       <p class="readiness-card__eyebrow">Блокнот</p>
+       <h3 class="readiness-card__title">Нотатки</h3>
+       <p class="readiness-count" id="readiness-note-count">0</p>
+       <p>збережених записів</p>
+       <a class="readiness-card__link" href="training.html#notebook-section">Відкрити</a>
+      </section>
+     </div>
+    </div>
+
+    <div class="row readiness-row readiness-row--actions order-2 order-sm-4 mt-3">
+     <div class="col-12">
+      <section class="readiness-card readiness-card--actions p-3">
+       <div class="readiness-actions">
+        <div>
+         <p class="readiness-card__eyebrow">Швидкий доступ</p>
+         <h3 class="readiness-card__title mb-0">Продовжити підготовку</h3>
+        </div>
+        <div class="readiness-actions__links">
+         <a class="readiness-action readiness-action--light" href="study.html">Позначити етапи</a>
+         <a class="readiness-action readiness-action--light" href="training.html">Відкрити тренажер</a>
+         <a class="readiness-action readiness-action--accent" href="contact.html">Запланувати заняття</a>
+        </div>
+       </div>
+      </section>
+     </div>
+    </div>
+   </div>
+  </main>
+
+  <a class="fixed-note" href="#page-top" title="Повернутися на початок">
+   <span class="fixed-note__icon">↑</span>
+   <span class="fixed-note__text">На початок</span>
+  </a>
+
+  <footer class="site-footer">
+   <p>© 2026 Довідник з військової медицини. Навчальний проєкт.</p>
+   <p class="site-footer__clock">Поточний час: <span id="text-clock">--:--:--</span></p>
+   <p><a class="site-footer__link" href="#page-top">Повернутися на початок сторінки ↑</a></p>
+  </footer>
+  <script src="js/main.js"></script>
+ </body>
+</html>

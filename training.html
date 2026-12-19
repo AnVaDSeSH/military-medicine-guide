@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="uk">
+ <head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <meta content="Інтерактивні інструменти для повторення MARCH, складання MIST, планування занять і ведення нотаток." name="description">
+  <meta content="військова медицина, MIST, MARCH, тренажер, JavaScript" name="keywords">
+  <meta content="Сегень Вадим Тарасович" name="author">
+  <meta content="#4b5320" name="theme-color">
+  <title>Довідник з військової медицини | Тренажер</title>
+  <link href="css/normalize.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+  <!--[if IE]><link href="css/ie-legacy.css" rel="stylesheet"><![endif]-->
+ </head>
+ <body class="page" id="page-top">
+  <header class="site-header">
+   <h1 class="site-header__title">Довідник з військової медицини</h1>
+   <h2 class="site-header__subtitle">Інтерактивна самопідготовка</h2>
+  </header>
+
+  <nav class="site-nav">
+   <input class="site-nav__toggle" id="menu-toggle" type="checkbox">
+   <label class="site-nav__button" for="menu-toggle">
+    <span class="site-nav__button-line"></span>
+    <span class="site-nav__button-line"></span>
+    <span class="site-nav__button-line"></span>
+    <span class="site-nav__button-text">Меню</span>
+   </label>
+   <ul class="site-nav__list">
+    <li class="site-nav__item">
+     <a class="site-nav__link" href="index.html">Головна</a>
+    </li>
+    <li class="site-nav__item site-nav__item--dropdown">
+     <a class="site-nav__link" href="about.html">Матеріали</a>
+     <ul class="site-nav__submenu">
+      <li class="site-nav__submenu-item">
+       <a class="site-nav__submenu-link" href="about.html#bleeding-control">Контроль кровотечі</a>
+      </li>
+      <li class="site-nav__submenu-item">
+       <a class="site-nav__submenu-link" href="about.html#handoff-block">Передача за MIST</a>
+      </li>
+      <li class="site-nav__submenu-item">
+       <a class="site-nav__submenu-link" href="about.html#media-block">Аудіо та відео</a>
+      </li>
+     </ul>
+    </li>
+    <li class="site-nav__item">
+     <a class="site-nav__link" href="study.html">План навчання</a>
+    </li>
+    <li class="site-nav__item">
+     <a class="site-nav__link site-nav__link--active" href="training.html">Тренажер</a>
+    </li>
+    <li class="site-nav__item">
+     <a class="site-nav__link" href="readiness.html">Готовність</a>
+    </li>
+    <li class="site-nav__item">
+     <a class="site-nav__link" href="contact.html">Запис на тренінг</a>
+    </li>
+   </ul>
+  </nav>
+
+  <main class="training-page">
+   <section class="training-panel training-panel--intro">
+    <p class="training-panel__eyebrow">Особистий навчальний простір</p>
+    <h3 class="training-panel__title">Повторення, планування та нотатки</h3>
+    <p>
+     Верхня панель налаштовує розмір тексту на всіх сторінках. Нижче можна
+     сформувати MIST, пройти картки, запланувати повторення та зберегти власні записи.
+    </p>
+    <button
+     class="training-button training-button--help"
+     data-tooltip="Усі введені дати, нотатки та результати зберігаються тільки у вашому браузері й нікуди не надсилаються."
+     type="button"
+    >
+     Як зберігаються дані?
+    </button>
+   </section>
+
+   <section class="training-panel training-panel--wide" id="mist-section">
+    <h3 class="training-panel__title">Конструктор чернетки MIST</h3>
+    <p>
+     Заповніть чотири короткі поля. Інструмент збере їх у правильній послідовності.
+     Перед реальною передачею інформацію потрібно перевірити й узгодити з правилами підрозділу.
+    </p>
+    <form class="mist-form" id="mist-form">
+     <label for="mist-mechanism">
+      <strong>M — Mechanism</strong>
+      <span>Механізм події</span>
+     </label>
+     <textarea id="mist-mechanism" maxlength="180" rows="3" placeholder="Коротко опишіть механізм події"></textarea>
+
+     <label for="mist-injuries">
+      <strong>I — Injuries</strong>
+      <span>Виявлені ушкодження</span>
+     </label>
+     <textarea id="mist-injuries" maxlength="180" rows="3" placeholder="Перелічіть основні виявлені ушкодження"></textarea>
+
+     <label for="mist-signs">
+      <strong>S — Signs</strong>
+      <span>Ознаки стану</span>
+     </label>
+     <textarea id="mist-signs" maxlength="180" rows="3" placeholder="Свідомість, дихання та відомі показники"></textarea>
+
+     <label for="mist-treatment">
+      <strong>T — Treatment</strong>
+      <span>Надана допомога</span>
+     </label>
+     <textarea id="mist-treatment" maxlength="180" rows="3" placeholder="Що вже було зроблено"></textarea>
+
+     <div class="training-controls mist-form__actions">
+      <button class="training-button" type="submit">Сформувати чернетку</button>
+      <button class="training-button training-button--secondary" id="clear-mist" type="button">Очистити</button>
+      <button class="training-button training-button--secondary" id="save-mist-note" type="button">Додати в блокнот</button>
+     </div>
+    </form>
+    <div class="mist-preview">
+     <h4>Готова структура</h4>
+     <pre id="mist-preview">Заповніть чотири поля, щоб сформувати чернетку повідомлення.</pre>
+     <p class="training-status" id="mist-status" aria-live="polite"></p>
+    </div>
+   </section>
+
+   <section class="training-panel">
+    <h3 class="training-panel__title">Швидкий доступ до турнікета</h3>
+    <p>
+     Вправа перевіряє, наскільки швидко користувач знаходить потрібний елемент.
+     Натискайте на зображення, яке змінює положення щосекунди.
+    </p>
+    <div class="training-controls">
+     <button class="training-button" id="start-search" type="button">Почати</button>
+     <button class="training-button training-button--secondary" id="stop-search" type="button">Пауза</button>
+     <button class="training-button training-button--secondary" id="reset-search" type="button">Скинути</button>
+    </div>
+    <p class="score-line" id="search-score"></p>
+    <div class="jump-area" id="jump-area">
+     <button class="jump-target" type="button" aria-label="Натиснути на турнікет">
+      <img
+       alt="Навчальне зображення турнікета C-A-T"
+       class="jumping-image"
+       id="jumping-image"
+       src="img/cat.jpg"
+      >
+     </button>
+    </div>
+    <p class="training-status" id="search-status" aria-live="polite">
+     Натисніть «Почати», коли будете готові.
+    </p>
+   </section>
+
+   <section class="training-panel" id="flashcard-section">
+    <h3 class="training-panel__title">Картки самоперевірки</h3>
+    <p id="flash-position">1 з 4</p>
+    <h4 class="flash-question" id="flash-question"></h4>
+    <div class="wipe-box">
+     <p class="wipe-box__text" id="flash-answer"></p>
+     <button class="wipe-cover" id="wipe-cover" type="button">Показати відповідь</button>
+    </div>
+    <div class="training-controls">
+     <button class="training-button" id="next-card" type="button">Наступне питання</button>
+    </div>
+   </section>
+
+   <section class="training-panel">
+    <h3 class="training-panel__title">Календар повторення</h3>
+    <p>
+     Натисніть на дату, щоб позначити день для повторення. Дата очного тренінгу
+     додається до календаря автоматично.
+    </p>
+    <div class="calendar-box" id="calendar-box"></div>
+    <p class="calendar-legend">
+     <span class="calendar-legend__item calendar-legend__item--today">Сьогодні</span>
+     <span class="calendar-legend__item calendar-legend__item--marked">Повторення</span>
+     <span class="calendar-legend__item calendar-legend__item--course">Тренінг</span>
+    </p>
+    <p class="training-status" id="calendar-status" aria-live="polite"></p>
+   </section>
+
+   <section class="training-panel training-panel--countdown">
+    <h3 class="training-panel__title">До наступного заняття</h3>
+    <p class="countdown" id="countdown">Заняття ще не заплановано</p>
+    <label class="field-label" for="training-date-time">Дата і час заняття:</label>
+    <input class="training-input" id="training-date-time" type="datetime-local">
+    <div class="training-controls training-controls--center">
+     <button class="training-button" id="save-training-date" type="button">Зберегти дату</button>
+     <button class="training-button training-button--secondary" id="clear-training-date" type="button">Очистити</button>
+    </div>
+    <p class="training-status" id="countdown-status" aria-live="polite"></p>
+   </section>
+
+   <section class="training-panel training-panel--wide">
+    <h3 class="training-panel__title">Навчальна група</h3>
+    <p>
+     Список сортується за зростом у спадному порядку. Це допомагає інструктору
+     попередньо формувати пари для вправ із переміщення навчального манекена.
+    </p>
+    <form class="participant-form" id="participant-form">
+     <label for="participant-name">Ім’я:</label>
+     <input class="training-input" id="participant-name" maxlength="40" placeholder="Ім’я учасника" required type="text">
+     <label for="participant-height">Зріст, см:</label>
+     <input class="training-input" id="participant-height" max="220" min="120" placeholder="175" required type="number">
+     <button class="training-button" type="submit">Додати учасника</button>
+     <button
+      class="training-button training-button--help"
+      data-tooltip="Імена та зріст використовуються лише для навчального списку й зберігаються локально у браузері."
+      type="button"
+     >
+      Пояснення
+     </button>
+    </form>
+    <div class="table-wrap">
+     <table class="participants-table">
+      <thead>
+       <tr>
+        <th>Ім’я</th>
+        <th>Зріст, см</th>
+        <th>Дія</th>
+       </tr>
+      </thead>
+      <tbody id="participants-body"></tbody>
+     </table>
+    </div>
+    <p class="training-status" id="participants-status" aria-live="polite"></p>
+   </section>
+
+   <section class="training-panel training-panel--wide" id="notebook-section">
+    <h3 class="training-panel__title">Особистий блокнот</h3>
+    <p>
+     Зберігайте запитання до інструктора, короткі висновки та чернетки MIST.
+     Запис можна відкрити за датою, відредагувати або видалити.
+    </p>
+    <div class="notebook">
+     <aside class="notebook__list">
+      <h4>Збережені записи</h4>
+      <div id="note-links">
+       <p class="notebook__empty">Записів поки немає.</p>
+      </div>
+     </aside>
+     <div class="notebook__editor">
+      <label for="note-text">Текст нотатки:</label>
+      <textarea id="note-text" maxlength="1200" rows="8" placeholder="Наприклад: уточнити в інструктора порядок повторної перевірки"></textarea>
+      <div class="training-controls">
+       <button class="training-button" id="save-note" type="button">Зберегти запис</button>
+       <button class="training-button training-button--secondary" id="new-note" type="button">Новий</button>
+       <button class="training-button training-button--danger" id="delete-note" type="button">Видалити</button>
+      </div>
+      <p class="notebook__status" id="note-status" aria-live="polite"></p>
+     </div>
+    </div>
+   </section>
+  </main>
+
+  <div class="smart-tooltip" id="smart-tooltip" role="tooltip"></div>
+
+  <footer class="site-footer">
+   <p>© 2026 Довідник з військової медицини. Навчальний проєкт.</p>
+   <p class="site-footer__clock">Поточний час: <span id="text-clock">--:--:--</span></p>
+   <p><a class="site-footer__link" href="#page-top">Повернутися на початок сторінки ↑</a></p>
+  </footer>
+  <script src="js/main.js"></script>
+ </body>
+</html>
